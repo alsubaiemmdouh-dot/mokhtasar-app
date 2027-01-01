@@ -84,6 +84,7 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     .menu-btn:hover {
@@ -97,16 +98,15 @@
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       display: grid;
       place-items: center;
-      font-weight: 800;
       color: var(--accent);
-      letter-spacing: -1px;
+      flex-shrink: 0;
     }
 
     .brand-title {
@@ -354,7 +354,12 @@
       <div class="brand-group">
         <button id="menuToggle" class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
         <div class="brand">
-          <div class="brand-mark">M</div>
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 26V11L13 21L18 14L23 21L31 11V26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 28L18 18L27 28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+            </svg>
+          </div>
           <div>
             <div class="brand-title">مختصر</div>
             <div class="brand-sub">Mokhtasar</div>
