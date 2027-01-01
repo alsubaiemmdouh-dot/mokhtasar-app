@@ -14,6 +14,8 @@
       --muted: #9aa7bd;
       --accent: #e5b84b;
       --accent-text: #11151e;
+      --ok: #22c55e;
+      --bad: #ef4444;
       --radius: 16px;
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
@@ -27,6 +29,8 @@
       --muted: #556278;
       --accent: #c9971e;
       --accent-text: #ffffff;
+      --ok: #16a34a;
+      --bad: #dc2626;
       --shadow: 0 10px 24px rgba(18, 24, 38, 0.08);
     }
 
@@ -48,10 +52,37 @@
     .container {
       max-width: 860px;
       margin: 0 auto;
-      padding: 18px 16px 56px;
+      padding: 18px 16px 60px;
     }
 
-    /* Header & Three-line Menu */
+    .announcement-bar {
+      display: none;
+      background: linear-gradient(135deg, rgba(229, 184, 75, 0.16), var(--surface));
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .announcement-bar.show { display: block; }
+    .announcement-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+    }
+    .by-owner-tag {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+    .announcement-body { font-weight: 700; font-size: 0.98rem; }
+
     .topbar {
       position: relative;
       display: flex;
@@ -156,7 +187,16 @@
       color: var(--accent);
     }
 
-    /* Dropdown Menu from Three Lines */
+    .points-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
     .drawer-menu {
       display: none;
       position: absolute;
@@ -204,12 +244,20 @@
       color: var(--muted);
     }
 
+    .drawer-item.owner-link {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .drawer-item.owner-link svg {
+      color: var(--accent);
+    }
+
     .drawer-item.danger,
     .drawer-item.danger svg {
       color: #f87171;
     }
 
-    /* Sections & Cards */
     .view {
       display: none;
     }
@@ -283,7 +331,8 @@
       margin-bottom: 12px;
     }
 
-    .card-actions {
+    .card-actions,
+    .actions-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -311,7 +360,17 @@
       cursor: pointer;
     }
 
-    /* Converter & AI Form */
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .form-row {
       display: flex;
       gap: 10px;
@@ -320,7 +379,8 @@
     }
 
     select,
-    textarea {
+    textarea,
+    input {
       width: 100%;
       background: var(--surface-2);
       color: var(--text);
@@ -329,15 +389,17 @@
       padding: 12px;
       font-family: inherit;
       font-size: 0.96rem;
+      margin-bottom: 10px;
     }
 
     select {
       width: auto;
       min-width: 220px;
+      margin-bottom: 0;
     }
 
     textarea {
-      min-height: 130px;
+      min-height: 120px;
       resize: vertical;
       margin-bottom: 8px;
     }
@@ -368,9 +430,59 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
-      min-height: 92px;
+      min-height: 88px;
       white-space: pre-wrap;
       margin-top: 12px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .q-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 14px; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .option-btn.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.14); }
+    .option-btn.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.14); }
+
+    .feedback-box {
+      display: none;
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { border-color: var(--ok); background: rgba(34, 197, 94, 0.12); color: #86efac; }
+    .feedback-box.bad { border-color: var(--bad); background: rgba(239, 68, 68, 0.12); color: #fca5a5; }
+    [data-theme="light"] .feedback-box.ok { color: #15803d; }
+    [data-theme="light"] .feedback-box.bad { color: #b91c1c; }
+
+    .finished-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px;
+      text-align: center;
     }
 
     .history-item {
@@ -388,10 +500,20 @@
       color: var(--muted);
       margin-bottom: 8px;
     }
+
+    .field-label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
   </style>
 </head>
 <body>
   <div class="container">
+    <div id="announcementBar" class="announcement-bar" role="region" aria-label="إعلان الأونر">
+      <div class="announcement-head">
+        <span class="by-owner-tag">By Owner</span>
+        <span id="announcementTime" class="muted" style="font-size:0.78rem;"></span>
+      </div>
+      <div id="announcementText" class="announcement-body"></div>
+    </div>
+
     <header class="topbar">
       <div class="brand-group">
         <button id="menuToggle" class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
@@ -412,7 +534,9 @@
       <nav class="nav-actions" aria-label="الأقسام الرئيسية">
         <button class="tab-btn active" data-view="home" type="button">الرئيسية</button>
         <button class="tab-btn" data-view="converter" type="button">مساحة التحويل</button>
+        <button class="tab-btn" data-view="points" type="button">النقاط</button>
         <button class="tab-btn" data-view="history" type="button">السجل</button>
+        <div id="pointsPill" class="points-pill">0 نقطة</div>
         <button id="themeBtn" class="icon-btn" type="button" title="تبديل المظهر" aria-label="تبديل المظهر"></button>
       </nav>
 
@@ -432,6 +556,14 @@
           <span>مساحة التحويل</span>
         </button>
 
+        <button class="drawer-item" data-view="points" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2.5-2.5 4.5"/><circle cx="12" cy="17" r="0.8"/>
+          </svg>
+          <span>النقاط والأسئلة</span>
+        </button>
+
         <button class="drawer-item" data-view="history" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"/>
@@ -448,6 +580,13 @@
           <span>تبديل المظهر</span>
         </button>
 
+        <button id="openOwnerBtn" class="drawer-item owner-link" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>قائمة الأونر</span>
+        </button>
+
         <button id="drawerClearBtn" class="drawer-item danger" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 6h18"/>
@@ -460,7 +599,6 @@
       </div>
     </header>
 
-    <!-- الرئيسية -->
     <section id="view-home" class="view active">
       <div class="card">
         <div class="card-header">
@@ -468,7 +606,7 @@
           <span class="badge">مثال رسمي</span>
         </div>
         <p class="muted">
-          اكتب كلامك العادي أو اليومي وخذ صياغة رسمية متزنة ومرتبة تناسب الاجتماعات والرسائل والخطابات.
+          تحويل العبارات اليومية والمباشرة إلى صياغة رسمية متزنة تناسب الاجتماعات والعروض والتواصل المهني.
         </p>
         <div class="example-box">
           <div class="example-label">النص الأصلي:</div>
@@ -502,7 +640,7 @@
           <span class="badge">ترجمة + AI</span>
         </div>
         <p class="muted">
-          ترجمة فورية بين العربية والإنجليزية، مع مساعد ذكي يرتب الكلام ويلخصه ويحوله لنقاط واضحة.
+          نقل العبارات والرسائل بين العربية والإنجليزية بوضوح مع مساعد ذكي يرتب الكلام ويلخصه ويحوله لنقاط واضحة.
         </p>
         <div class="example-box">
           <div class="example-label">مثال ترجمة:</div>
@@ -532,7 +670,6 @@
       </div>
     </section>
 
-    <!-- مساحة التحويل -->
     <section id="view-converter" class="view">
       <div class="card">
         <div class="card-header">
@@ -563,7 +700,104 @@
       </div>
     </section>
 
-    <!-- السجل -->
+    <section id="view-points" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2>النقاط والأسئلة اليومية</h2>
+          <span id="todayBadge" class="badge"></span>
+        </div>
+        <p class="muted" style="margin-bottom:14px;">
+          الأسئلة تتغير كل يوم تلقائياً. إذا أخطأت يظهر لك «جوابك خاطئ» مع الجواب الصح، وإذا خلصت كل أسئلة اليوم تتوقف الأسئلة لين بكرة.
+        </p>
+
+        <div id="quizActiveArea">
+          <div class="q-meta">
+            <span id="qRemainingLabel">متبقي اليوم</span>
+            <span id="qPointsBadge" class="badge">+15 نقطة</span>
+          </div>
+          <div id="qTitle" class="q-title"></div>
+          <div id="optionsList" class="options-list"></div>
+          <div id="feedbackBox" class="feedback-box"></div>
+          <div class="actions-row">
+            <button id="nextQuestionBtn" class="btn-primary" type="button" style="display:none;">السؤال التالي</button>
+          </div>
+        </div>
+
+        <div id="quizStoppedArea" class="finished-box" style="display:none;">
+          <h3 style="margin-bottom:6px;">انتهت أسئلة اليوم</h3>
+          <p class="muted">جاوبت على كل أسئلة اليوم وتوقفت الأسئلة. ترجع تتغير مع يوم جديد.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-owner" class="view">
+      <div id="ownerLockCard" class="card">
+        <div class="card-header">
+          <h2>قائمة الأونر</h2>
+          <span class="badge">تحقق مشفر</span>
+        </div>
+        <p class="muted" style="margin-bottom:12px;">أدخل رمز الأونر لفتح القائمة.</p>
+        <label class="field-label" for="ownerPassInput">رمز الأونر</label>
+        <input id="ownerPassInput" type="password" placeholder="اكتب الرمز..." />
+        <div class="actions-row">
+          <button id="unlockOwnerBtn" class="btn-primary" type="button">دخول</button>
+        </div>
+        <p id="ownerLockError" class="muted" style="color:#f87171;margin-top:8px;"></p>
+      </div>
+
+      <div id="ownerPanel" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <h2>إعلان للجميع (By Owner)</h2>
+            <span class="badge">إعلان مباشر</span>
+          </div>
+          <label class="field-label" for="ownerAnnInput">نص الإعلان</label>
+          <textarea id="ownerAnnInput" placeholder="اكتب الإعلان اللي تبغى يظهر للناس..."></textarea>
+          <div class="actions-row">
+            <button id="publishAnnBtn" class="btn-primary" type="button">نشر الإعلان</button>
+            <button id="removeAnnBtn" class="btn-danger" type="button">حذف الإعلان</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>تحكم الأونر بالنقاط</h2>
+            <span class="badge">نقاط فقط</span>
+          </div>
+          <label class="field-label" for="ownerCustomPoints">قيمة النقاط</label>
+          <input id="ownerCustomPoints" type="number" value="20" />
+          <div class="actions-row">
+            <button id="addOwnerPointsBtn" class="btn-primary" type="button">إضافة نقاط</button>
+            <button id="setOwnerPointsBtn" class="btn-secondary" type="button">تحديد الرصيد بهذا الرقم</button>
+            <button id="resetPointsBtn" class="btn-danger" type="button">تصفير النقاط</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>إضافة سؤال للأسئلة اليومية</h2>
+            <span class="badge">أسئلة</span>
+          </div>
+          <label class="field-label" for="newQText">السؤال</label>
+          <input id="newQText" type="text" placeholder="اكتب السؤال..." />
+
+          <label class="field-label" for="newQOpts">الاختيارات (افصل بينها بفاصلة)</label>
+          <input id="newQOpts" type="text" placeholder="خيار 1، خيار 2، خيار 3" />
+
+          <label class="field-label" for="newQCorrect">رقم الجواب الصح (1، 2، 3...)</label>
+          <input id="newQCorrect" type="number" min="1" value="1" />
+
+          <label class="field-label" for="newQPoints">نقاط السؤال</label>
+          <input id="newQPoints" type="number" min="5" value="15" />
+
+          <div class="actions-row">
+            <button id="addQuestionBtn" class="btn-primary" type="button">إضافة السؤال</button>
+            <button id="lockOwnerBtn" class="btn-secondary" type="button">إغلاق قائمة الأونر</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="view-history" class="view">
       <div class="card">
         <div class="card-header">
@@ -576,8 +810,32 @@
   </div>
 
   <script>
+    // تجزئة SHA-256 للرمز السري لتجنب ظهوره كنص واضح في الكود
+    const OWNER_HASH_HEX = "54130a86703f269253433b3b9f51f1e3f5b24be213493a314bf36fb7461d90b3";
+
+    async function sha256Hex(plainText) {
+      const encoded = new TextEncoder().encode(plainText);
+      const digest = await crypto.subtle.digest("SHA-256", encoded);
+      return Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
     const THEME_KEY = "mokhtasar_theme_v1";
     const HISTORY_KEY = "mokhtasar_history_v1";
+    const POINTS_KEY = "mokhtasar_points_v1";
+    const ANN_KEY = "mokhtasar_owner_ann_v1";
+    const POOL_KEY = "mokhtasar_q_pool_v1";
+    const SOLVED_KEY = "mokhtasar_solved_day_v1";
+
+    const DEFAULT_POOL = [
+      { id: "q1", q: "ما السورة التي يُستحب قراءتها يوم الجمعة؟", options: ["سورة الكهف", "سورة البقرة", "سورة الملك"], answer: 0, points: 15 },
+      { id: "q2", q: "كم عدد ركعات صلاة الجمعة؟", options: ["أربع ركعات", "ركعتان", "ثلاث ركعات"], answer: 1, points: 15 },
+      { id: "q3", q: "أين يقع المسجد الحرام؟", options: ["المدينة المنورة", "مكة المكرمة", "الطائف"], answer: 1, points: 10 },
+      { id: "q4", q: "ما أكبر كوكب في المجموعة الشمسية؟", options: ["المشتري", "زحل", "المريخ"], answer: 0, points: 15 },
+      { id: "q5", q: "كم عدد أيام الأسبوع؟", options: ["ستة أيام", "سبعة أيام", "ثمانية أيام"], answer: 1, points: 10 },
+      { id: "q6", q: "ما عاصمة المملكة العربية السعودية؟", options: ["جدة", "الدمام", "الرياض"], answer: 2, points: 10 }
+    ];
 
     const SUN_SVG = `
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -601,9 +859,7 @@
       "مرحبا": "Hello",
       "أهلا": "Welcome",
       "كيف حالك": "How are you",
-      "بالتوفيق": "Good luck",
-      "نعم": "Yes",
-      "لا": "No"
+      "بالتوفيق": "Good luck"
     };
 
     const WORD_AR_TO_EN = {
@@ -643,9 +899,7 @@
       "report": "تقرير",
       "today": "اليوم",
       "new": "جديد",
-      "good": "جيد",
-      "yes": "نعم",
-      "no": "لا"
+      "good": "جيد"
     };
 
     const menuToggle = document.getElementById("menuToggle");
@@ -662,6 +916,157 @@
     const clearInputBtn = document.getElementById("clearInputBtn");
     const textStats = document.getElementById("textStats");
     const historyList = document.getElementById("historyList");
+    const pointsPill = document.getElementById("pointsPill");
+
+    let qPool = JSON.parse(localStorage.getItem(POOL_KEY) || "null") || DEFAULT_POOL;
+    let ownerUnlocked = false;
+    let qIdx = 0;
+    let qAnswered = false;
+
+    const getPoints = () => Number(localStorage.getItem(POINTS_KEY) || 0);
+    const setPoints = (val) => {
+      const safe = Math.max(0, Number(val) || 0);
+      localStorage.setItem(POINTS_KEY, String(safe));
+      pointsPill.textContent = `${safe} نقطة`;
+    };
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getDaySeed(dayStr) {
+      let n = 0;
+      for (let i = 0; i < dayStr.length; i++) n += dayStr.charCodeAt(i) * (i + 5);
+      return n;
+    }
+
+    function getSolvedToday() {
+      const today = getTodayKey();
+      try {
+        const obj = JSON.parse(localStorage.getItem(SOLVED_KEY) || "{}");
+        if (obj.day !== today) return [];
+        return Array.isArray(obj.ids) ? obj.ids : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function markSolvedToday(id) {
+      const today = getTodayKey();
+      const ids = getSolvedToday();
+      if (!ids.includes(id)) ids.push(id);
+      localStorage.setItem(SOLVED_KEY, JSON.stringify({ day: today, ids }));
+    }
+
+    function getTodayQuestions() {
+      const today = getTodayKey();
+      const seed = getDaySeed(today);
+      const totalToday = Math.min(3, qPool.length);
+      const start = seed % Math.max(1, qPool.length);
+      const list = [];
+      for (let i = 0; i < totalToday; i++) {
+        list.push(qPool[(start + i) % qPool.length]);
+      }
+      const solved = getSolvedToday();
+      return list.filter((item) => !solved.includes(item.id));
+    }
+
+    function renderAnnouncement() {
+      const raw = localStorage.getItem(ANN_KEY);
+      const bar = document.getElementById("announcementBar");
+      if (!raw) {
+        bar.classList.remove("show");
+        return;
+      }
+      try {
+        const data = JSON.parse(raw);
+        if (!data.text) {
+          bar.classList.remove("show");
+          return;
+        }
+        document.getElementById("announcementText").textContent = data.text;
+        document.getElementById("announcementTime").textContent = data.time || "";
+        bar.classList.add("show");
+      } catch {
+        bar.classList.remove("show");
+      }
+    }
+
+    function renderQuiz() {
+      const today = getTodayKey();
+      document.getElementById("todayBadge").textContent = `اليوم: ${today}`;
+      const remaining = getTodayQuestions();
+      const activeArea = document.getElementById("quizActiveArea");
+      const stoppedArea = document.getElementById("quizStoppedArea");
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      const fb = document.getElementById("feedbackBox");
+
+      nextBtn.style.display = "none";
+      fb.className = "feedback-box";
+      fb.textContent = "";
+      qAnswered = false;
+
+      if (!remaining.length) {
+        activeArea.style.display = "none";
+        stoppedArea.style.display = "block";
+        return;
+      }
+
+      activeArea.style.display = "block";
+      stoppedArea.style.display = "none";
+
+      const item = remaining[qIdx % remaining.length];
+      document.getElementById("qRemainingLabel").textContent = `أسئلة اليوم المتبقية: ${remaining.length}`;
+      document.getElementById("qPointsBadge").textContent = `+${item.points} نقطة`;
+      document.getElementById("qTitle").textContent = item.q;
+
+      const optsBox = document.getElementById("optionsList");
+      optsBox.innerHTML = "";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          if (qAnswered) return;
+          qAnswered = true;
+
+          const allBtns = optsBox.querySelectorAll(".option-btn");
+          allBtns.forEach((b) => (b.disabled = true));
+
+          if (idx === item.answer) {
+            allBtns[idx].classList.add("correct");
+            setPoints(getPoints() + item.points);
+            fb.className = "feedback-box show ok";
+            fb.textContent = `إجابة صحيحة! أضفنا لك ${item.points} نقطة.`;
+          } else {
+            allBtns[idx].classList.add("wrong");
+            if (allBtns[item.answer]) allBtns[item.answer].classList.add("correct");
+            fb.className = "feedback-box show bad";
+            fb.textContent = `جوابك خاطئ. الجواب الصح هو: ${item.options[item.answer]}`;
+          }
+
+          markSolvedToday(item.id);
+          if (getTodayQuestions().length > 0) {
+            nextBtn.style.display = "inline-block";
+          } else {
+            setTimeout(renderQuiz, 900);
+          }
+        });
+        optsBox.appendChild(btn);
+      });
+    }
+
+    function syncOwnerLockUI() {
+      document.getElementById("ownerLockCard").style.display = ownerUnlocked ? "none" : "block";
+      document.getElementById("ownerPanel").style.display = ownerUnlocked ? "block" : "none";
+      if (ownerUnlocked) {
+        const saved = JSON.parse(localStorage.getItem(ANN_KEY) || "{}");
+        document.getElementById("ownerAnnInput").value = saved.text || "";
+      }
+    }
 
     function updateStats() {
       const raw = inputText.value;
@@ -686,6 +1091,8 @@
       drawerMenu.classList.remove("open");
       menuToggle.setAttribute("aria-expanded", "false");
       if (viewName === "history") renderHistory();
+      if (viewName === "points") renderQuiz();
+      if (viewName === "owner") syncOwnerLockUI();
     }
 
     function normalizeColloquialArabic(str) {
@@ -705,30 +1112,30 @@
     }
 
     function translateText(text) {
-      if (PHRASE_TRANSLATIONS[text]) {
-        return PHRASE_TRANSLATIONS[text];
-      }
-
+      if (PHRASE_TRANSLATIONS[text]) return PHRASE_TRANSLATIONS[text];
       const hasArabic = /[\u0600-\u06FF]/.test(text);
       const hasEnglish = /[A-Za-z]/.test(text);
 
       if (hasArabic && !hasEnglish) {
         const cleaned = normalizeColloquialArabic(text);
-        const translatedWords = cleaned.split(/\s+/).map((w) => {
-          const pure = w.replace(/[،.؟!]/g, "");
-          return WORD_AR_TO_EN[pure] || pure;
-        });
-        return translatedWords.join(" ");
+        return cleaned
+          .split(/\s+/)
+          .map((w) => {
+            const pure = w.replace(/[،.؟!]/g, "");
+            return WORD_AR_TO_EN[pure] || pure;
+          })
+          .join(" ");
       }
 
       if (hasEnglish) {
-        const translatedWords = text.split(/\s+/).map((w) => {
-          const lower = w.toLowerCase().replace(/[,.?!]/g, "");
-          return WORD_EN_TO_AR[lower] || w;
-        });
-        return translatedWords.join(" ");
+        return text
+          .split(/\s+/)
+          .map((w) => {
+            const lower = w.toLowerCase().replace(/[,.?!]/g, "");
+            return WORD_EN_TO_AR[lower] || w;
+          })
+          .join(" ");
       }
-
       return text;
     }
 
@@ -744,34 +1151,28 @@
         return `نفيدكم بأنّ الموضوع يتعلق بما يلي: ${formalBody}، وذلك وفق الأطر الرسمية المعتمدة وبأسلوب واضح ومهني.`;
       }
 
-      if (mode === "translate") {
-        return translateText(clean);
-      }
+      if (mode === "translate") return translateText(clean);
 
       if (mode === "ai_smart") {
         const polished = normalizeColloquialArabic(clean);
-        const sentences = polished
-          .split(/[.!؟،\n]+/)
-          .map((s) => s.trim())
-          .filter(Boolean);
-        const mainLine = sentences.join("، ");
+        const mainLine = polished.split(/[.!؟،\n]+/).map((s) => s.trim()).filter(Boolean).join("، ");
         return `الصياغة الذكية (AI):\n${mainLine}.\n\nمقترح إرسال مرتب:\nنود إحاطتكم بأنّ ${mainLine}، مع الحرص على التنفيذ بأعلى جودة ودقة.`;
       }
 
       if (mode === "ai_bullets") {
         const polished = normalizeColloquialArabic(clean);
-        const parts = polished
+        return polished
           .split(/[.!؟،\n]+/)
           .map((s) => s.trim())
-          .filter(Boolean);
-        return parts.map((p) => `• ${p}`).join("\n");
+          .filter(Boolean)
+          .map((p) => `• ${p}`)
+          .join("\n");
       }
 
       if (mode === "ai_summary") {
         const polished = normalizeColloquialArabic(clean);
         const words = polished.split(/\s+/);
-        if (words.length <= 10) return `ملخص سريع: ${polished}`;
-        return `ملخص سريع: ${words.slice(0, 10).join(" ")}...`;
+        return words.length <= 10 ? `ملخص سريع: ${polished}` : `ملخص سريع: ${words.slice(0, 10).join(" ")}...`;
       }
 
       return clean;
@@ -913,7 +1314,87 @@
     drawerClearBtn.addEventListener("click", clearHistory);
     clearHistoryBtn.addEventListener("click", clearHistory);
 
+    document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+      qIdx += 1;
+      renderQuiz();
+    });
+
+    document.getElementById("openOwnerBtn").addEventListener("click", () => switchView("owner"));
+
+    document.getElementById("unlockOwnerBtn").addEventListener("click", async () => {
+      const val = document.getElementById("ownerPassInput").value.trim();
+      const err = document.getElementById("ownerLockError");
+      if (!val) {
+        err.textContent = "اكتب الرمز أولاً.";
+        return;
+      }
+      const enteredHash = await sha256Hex(val);
+      if (enteredHash === OWNER_HASH_HEX) {
+        ownerUnlocked = true;
+        err.textContent = "";
+        document.getElementById("ownerPassInput").value = "";
+        syncOwnerLockUI();
+      } else {
+        err.textContent = "الرمز غير صحيح.";
+      }
+    });
+
+    document.getElementById("lockOwnerBtn").addEventListener("click", () => {
+      ownerUnlocked = false;
+      syncOwnerLockUI();
+      switchView("home");
+    });
+
+    document.getElementById("publishAnnBtn").addEventListener("click", () => {
+      const text = document.getElementById("ownerAnnInput").value.trim();
+      if (!text) return;
+      localStorage.setItem(ANN_KEY, JSON.stringify({
+        text,
+        time: new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" })
+      }));
+      renderAnnouncement();
+    });
+
+    document.getElementById("removeAnnBtn").addEventListener("click", () => {
+      localStorage.removeItem(ANN_KEY);
+      document.getElementById("ownerAnnInput").value = "";
+      renderAnnouncement();
+    });
+
+    document.getElementById("addOwnerPointsBtn").addEventListener("click", () => {
+      const v = Number(document.getElementById("ownerCustomPoints").value || 0);
+      setPoints(getPoints() + v);
+    });
+
+    document.getElementById("setOwnerPointsBtn").addEventListener("click", () => {
+      const v = Number(document.getElementById("ownerCustomPoints").value || 0);
+      setPoints(v);
+    });
+
+    document.getElementById("resetPointsBtn").addEventListener("click", () => setPoints(0));
+
+    document.getElementById("addQuestionBtn").addEventListener("click", () => {
+      const q = document.getElementById("newQText").value.trim();
+      const opts = document.getElementById("newQOpts").value.split(/[,،]/).map((s) => s.trim()).filter(Boolean);
+      const ans = Number(document.getElementById("newQCorrect").value || 1) - 1;
+      const pts = Math.max(5, Number(document.getElementById("newQPoints").value || 15));
+      if (!q || opts.length < 2) return;
+      qPool.push({
+        id: "q_" + Date.now(),
+        q,
+        options: opts,
+        answer: ans >= 0 && ans < opts.length ? ans : 0,
+        points: pts
+      });
+      localStorage.setItem(POOL_KEY, JSON.stringify(qPool));
+      document.getElementById("newQText").value = "";
+      document.getElementById("newQOpts").value = "";
+      renderQuiz();
+    });
+
     applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    setPoints(getPoints());
+    renderAnnouncement();
     updateStats();
   </script>
 </body>
