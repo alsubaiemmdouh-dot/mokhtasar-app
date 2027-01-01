@@ -757,6 +757,7 @@
             <button id="publishAnnBtn" class="btn-primary" type="button">نشر الإعلان</button>
             <button id="removeAnnBtn" class="btn-danger" type="button">حذف الإعلان</button>
           </div>
+          <p id="annStatusMsg" class="muted" style="margin-top:8px;"></p>
         </div>
 
         <div class="card">
@@ -811,6 +812,7 @@
 
   <script>
     const OWNER_CODE_SIG = "9042".split("").reduce((h, c) => ((h << 5) - h + c.charCodeAt(0)) | 0, 2166136261) >>> 0;
+    const OWNER_ANN_ENDPOINT = "https://mokhtasar-6b581-default-rtdb.firebaseio.com/announcement.json";
 
     function computeCodeSig(plainText) {
       let h = 2166136261;
@@ -971,24 +973,63 @@
       return list.filter((item) => !solved.includes(item.id));
     }
 
-    function renderAnnouncement() {
-      const raw = localStorage.getItem(ANN_KEY);
+    function applyAnnouncementData(data) {
       const bar = document.getElementById("announcementBar");
-      if (!raw) {
+      if (!data || !data.text) {
         bar.classList.remove("show");
         return;
       }
+      document.getElementById("announcementText").textContent = data.text;
+      document.getElementById("announcementTime").textContent = data.time || "";
+      bar.classList.add("show");
+    }
+
+    async function loadSharedAnnouncement() {
+      if (!OWNER_ANN_ENDPOINT) return;
       try {
-        const data = JSON.parse(raw);
-        if (!data.text) {
-          bar.classList.remove("show");
-          return;
+        const res = await fetch(OWNER_ANN_ENDPOINT, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data.text === "string") {
+          localStorage.setItem(ANN_KEY, JSON.stringify({ text: data.text, time: data.time || "" }));
+          applyAnnouncementData(data);
+        } else {
+          localStorage.setItem(ANN_KEY, JSON.stringify({ text: "", time: "" }));
+          applyAnnouncementData(null);
         }
-        document.getElementById("announcementText").textContent = data.text;
-        document.getElementById("announcementTime").textContent = data.time || "";
-        bar.classList.add("show");
+      } catch {}
+    }
+
+    async function saveSharedAnnouncement(payload) {
+      localStorage.setItem(ANN_KEY, JSON.stringify(payload));
+      applyAnnouncementData(payload);
+      const statusEl = document.getElementById("annStatusMsg");
+      if (!OWNER_ANN_ENDPOINT) {
+        statusEl.textContent = "تم الحفظ في جهازك. أضف رابط OWNER_ANN_ENDPOINT ليظهر للجميع عند النشر من الموقع.";
+        return;
+      }
+      try {
+        const res = await fetch(OWNER_ANN_ENDPOINT, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        statusEl.textContent = res.ok ? "تم تحديث الإعلان للجميع." : "تعذر إرسال التحديث للخدمة المشتركة.";
       } catch {
-        bar.classList.remove("show");
+        statusEl.textContent = "تعذر الاتصال بالخدمة المشتركة.";
+      }
+    }
+
+    function renderAnnouncement() {
+      const raw = localStorage.getItem(ANN_KEY);
+      if (!raw) {
+        applyAnnouncementData(null);
+        return;
+      }
+      try {
+        applyAnnouncementData(JSON.parse(raw));
+      } catch {
+        applyAnnouncementData(null);
       }
     }
 
@@ -1346,17 +1387,15 @@
     document.getElementById("publishAnnBtn").addEventListener("click", () => {
       const text = document.getElementById("ownerAnnInput").value.trim();
       if (!text) return;
-      localStorage.setItem(ANN_KEY, JSON.stringify({
+      saveSharedAnnouncement({
         text,
         time: new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" })
-      }));
-      renderAnnouncement();
+      });
     });
 
     document.getElementById("removeAnnBtn").addEventListener("click", () => {
-      localStorage.removeItem(ANN_KEY);
       document.getElementById("ownerAnnInput").value = "";
-      renderAnnouncement();
+      saveSharedAnnouncement({ text: "", time: "" });
     });
 
     document.getElementById("addOwnerPointsBtn").addEventListener("click", () => {
@@ -1393,6 +1432,7 @@
     applyTheme(localStorage.getItem(THEME_KEY) || "dark");
     setPoints(getPoints());
     renderAnnouncement();
+    loadSharedAnnouncement();
     updateStats();
   </script>
 </body>
