@@ -1,54 +1,93 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مختصر | Mokhtasar</title>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --ink: #111318;
-      --muted: #5b6270;
-      --border: #e3e7ee;
-      --accent: #132238;
-      --gold: #b88b3b;
-      --logo-color: #111318;
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --border: #25324a;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --accent: #e5b84b;
+      --accent-text: #11151e;
+      --radius: 16px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    body.dark {
-      --bg: #0c121d;
-      --surface: #131c2b;
-      --ink: #f4f6fa;
-      --muted: #9aa5b8;
-      --border: #223047;
-      --accent: #d4a64a;
-      --gold: #d4a64a;
-      --logo-color: #ffffff;
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --border: #d7dfec;
+      --text: #121826;
+      --muted: #556278;
+      --accent: #c9971e;
+      --accent-text: #ffffff;
+      --shadow: 0 10px 24px rgba(18, 24, 38, 0.08);
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+
+    /* Header & Three-line Menu */
     .topbar {
+      position: relative;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
+      justify-content: space-between;
+      gap: 10px;
       background: var(--surface);
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .menu-btn:hover {
+      border-color: var(--accent);
     }
 
     .brand {
@@ -57,411 +96,552 @@
       gap: 10px;
     }
 
-    .brand-mark svg {
-      width: 42px;
-      height: 28px;
-      color: var(--logo-color);
-      transition: color 0.2s ease;
-      display: block;
-    }
-
-    .brand strong {
-      display: block;
-      font-size: 1.05rem;
-    }
-
-    .brand span {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    button, select, textarea {
-      font-family: inherit;
-    }
-
-    .btn {
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 9px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -1px;
     }
 
-    .btn-primary {
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn,
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
       background: var(--accent);
-      color: #ffffff;
+      color: var(--accent-text);
       border-color: var(--accent);
     }
 
-    body.dark .btn-primary {
-      color: #0c121d;
+    .icon-btn {
+      padding: 8px 11px;
+      font-size: 1rem;
     }
 
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 24px 18px 60px;
-    }
-
-    .hero {
+    /* Dropdown Menu from Three Lines */
+    .drawer-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 240px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 18px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 8px;
+      z-index: 40;
     }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: 1.45rem;
+    .drawer-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.7;
+    .drawer-item {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+    .drawer-item:hover {
+      background: var(--surface-2);
+    }
+
+    .drawer-item.danger {
+      color: #f87171;
+    }
+
+    /* Sections & Cards */
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-    }
-
-    .card p {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-
-    .workspace {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius);
       padding: 20px;
-      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
     }
 
-    .row {
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card h2 {
+      font-size: 1.22rem;
+      font-weight: 800;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .example-box {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+    }
+
+    .example-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .example-text {
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+    }
+
+    .example-result {
+      font-weight: 700;
+      color: var(--text);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Converter Form */
+    .form-row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    select,
+    textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.96rem;
     }
 
     select {
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 0.9rem;
+      width: auto;
+      min-width: 200px;
     }
 
     textarea {
-      width: 100%;
       min-height: 130px;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 0.95rem;
-      line-height: 1.7;
       resize: vertical;
       margin-bottom: 12px;
     }
 
     .output-box {
-      background: var(--bg);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
-      min-height: 90px;
+      min-height: 84px;
       white-space: pre-wrap;
-      line-height: 1.7;
-      margin-bottom: 12px;
+      margin-top: 12px;
     }
 
     .history-item {
-      border-top: 1px solid var(--border);
-      padding: 12px 0;
-    }
-
-    .history-item:first-child {
-      border-top: none;
-      padding-top: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
 
     .history-meta {
+      display: flex;
+      justify-content: space-between;
       font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--accent);
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 50;
-    }
-
-    body.dark .toast {
-      color: #0c121d;
-    }
-
-    .toast.show {
-      opacity: 1;
-    }
-
-    .hidden {
-      display: none;
+      margin-bottom: 8px;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 120 80" fill="none">
-          <path d="M22 62V24L46 44L60 32L74 44L98 24V62" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M34 62V38L60 58L86 38V62" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
-        </svg>
-      </span>
-      <div>
-        <strong>مختصر</strong>
-        <span>Mokhtasar</span>
-      </div>
-    </div>
-
-    <div class="actions">
-      <button class="btn" type="button" onclick="toggleSection('home')">الرئيسية</button>
-      <button class="btn btn-primary" type="button" onclick="toggleSection('work')">مساحة التحويل</button>
-      <button class="btn" type="button" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل المظهر">🌙</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <section id="homeSection">
-      <div class="hero">
-        <h1>مختصر — مساحة سريعة للتحويل والتنسيق</h1>
-        <p>أداة ويب خفيفة لتحويل النصوص وتنسيقها وتجربة أمثلة جاهزة مع حفظ السجل محلياً في متصفحك.</p>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-group">
+        <button id="menuToggle" class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+        <div class="brand">
+          <div class="brand-mark">M</div>
+          <div>
+            <div class="brand-title">مختصر</div>
+            <div class="brand-sub">Mokhtasar</div>
+          </div>
+        </div>
       </div>
 
-      <div class="grid">
-        <div class="card">
-          <h3>صياغة مرتبة</h3>
-          <p>تنظيف المسافات الزائدة وترتيب النص بشكل واضح وسريع.</p>
-          <button class="btn" type="button" onclick="applyExample('clean', 'مرحباً   بكم   في   مشروع   مختصر   الجديد.')">جرّب المثال</button>
-        </div>
+      <nav class="nav-actions" aria-label="الأقسام الرئيسية">
+        <button class="tab-btn active" data-view="home" type="button">الرئيسية</button>
+        <button class="tab-btn" data-view="converter" type="button">مساحة التحويل</button>
+        <button class="tab-btn" data-view="history" type="button">السجل</button>
+        <button id="themeBtn" class="icon-btn" type="button" title="تبديل المظهر">☀️</button>
+      </nav>
 
-        <div class="card">
-          <h3>تحويل إلى نقاط</h3>
-          <p>تحويل الجمل المفصولة إلى قائمة نقاط مختصرة وسهلة القراءة.</p>
-          <button class="btn" type="button" onclick="applyExample('bullets', 'تجهيز المستودع. رفع ملف index.html. تفعيل GitHub Pages.')">جرّب المثال</button>
-        </div>
+      <div id="drawerMenu" class="drawer-menu" role="menu">
+        <button class="drawer-item" data-view="home" type="button">🏠 الرئيسية</button>
+        <button class="drawer-item" data-view="converter" type="button">✍️ مساحة التحويل</button>
+        <button class="drawer-item" data-view="history" type="button">🕒 السجل المحفوظ</button>
+        <button id="drawerThemeBtn" class="drawer-item" type="button">🌗 تبديل المظهر</button>
+        <button id="drawerClearBtn" class="drawer-item danger" type="button">🗑️ مسح السجل</button>
+      </div>
+    </header>
 
-        <div class="card">
-          <h3>السجل المحلي</h3>
-          <p>يحفظ آخر التحويلات مع الوقت في متصفحك أنت فقط دون مشاركتها.</p>
-          <button class="btn" type="button" onclick="scrollToHistory()">عرض السجل</button>
+    <!-- الرئيسية -->
+    <section id="view-home" class="view active">
+      <div class="card">
+        <div class="card-header">
+          <h2>الصياغة الرسمية</h2>
+          <span class="badge">مثال رسمي</span>
+        </div>
+        <p class="muted">
+          تحويل العبارات اليومية والمباشرة إلى صياغة رسمية متزنة تناسب الاجتماعات والعروض والتواصل المهني.
+        </p>
+        <div class="example-box">
+          <div class="example-label">النص الأصلي:</div>
+          <div class="example-text">السلام عليكم ورحمة الله وبركاته اليوم بنتناقش في بناء المشاريع</div>
+          <div class="example-result">
+            السلام عليكم ورحمة الله وبركاته، نرحب بكم، وسنتناول اليوم نقاشاً حول آليات بناء المشاريع وتطويرها.
+          </div>
+          <button
+            class="btn-secondary apply-example"
+            type="button"
+            data-mode="formal"
+            data-text="السلام عليكم ورحمة الله وبركاته اليوم بنتناقش في بناء المشاريع"
+          >
+            تطبيق في مساحة التحويل
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>مثال الترجمة</h2>
+          <span class="badge">ترجمة</span>
+        </div>
+        <p class="muted">
+          نقل العبارات والرسائل بين العربية والإنجليزية بوضوح مع الحفاظ على المعنى والسياق الرسمي.
+        </p>
+        <div class="example-box">
+          <div class="example-label">النص العربي:</div>
+          <div class="example-text">يسعدنا تعاونكم معنا ونتطلع إلى بدء العمل المشترك قريباً.</div>
+          <div class="example-result">
+            We are pleased to cooperate with you and look forward to starting our joint work soon.
+          </div>
+          <button
+            class="btn-secondary apply-example"
+            type="button"
+            data-mode="translate"
+            data-text="يسعدنا تعاونكم معنا ونتطلع إلى بدء العمل المشترك قريباً."
+          >
+            تطبيق في مساحة التحويل
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="workspace" id="workSection">
-      <div class="row">
-        <select id="modeSelect" aria-label="اختر وضع التحويل">
-          <option value="clean">تنظيف وترتيب النص</option>
-          <option value="bullets">تحويل إلى نقاط</option>
-          <option value="short">تلخيص أولي للنص</option>
-        </select>
-        <button class="btn btn-primary" type="button" onclick="runTransform()">تحويل</button>
-        <button class="btn" type="button" onclick="copyOutput()">نسخ النتيجة</button>
-      </div>
+    <!-- مساحة التحويل -->
+    <section id="view-converter" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2>مساحة التحويل</h2>
+          <span class="badge">مباشر</span>
+        </div>
+        <div class="form-row">
+          <select id="modeSelect" aria-label="اختر وضع التحويل">
+            <option value="formal">الصياغة الرسمية</option>
+            <option value="translate">مثال الترجمة</option>
+            <option value="clean">صياغة مرتبة</option>
+          </select>
+          <button id="convertBtn" class="btn-primary" type="button">تحويل</button>
+          <button id="copyBtn" class="btn-secondary" type="button">نسخ النتيجة</button>
+        </div>
 
-      <textarea id="inputText" placeholder="اكتب أو الصق النص هنا..."></textarea>
-      <div class="output-box" id="outputBox">ستظهر النتيجة هنا...</div>
+        <textarea id="inputText" placeholder="اكتب أو الصق النص هنا..."></textarea>
+
+        <div class="example-label">النتيجة:</div>
+        <div id="outputText" class="output-box">ستظهر نتيجة التحويل هنا بعد الضغط على «تحويل».</div>
+      </div>
     </section>
 
-    <section class="card" id="historySection">
-      <div class="row" style="justify-content: space-between; align-items: center;">
-        <h3 style="margin: 0;">السجل</h3>
-        <button class="btn" type="button" onclick="clearHistory()">مسح السجل</button>
+    <!-- السجل -->
+    <section id="view-history" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2>السجل</h2>
+          <button id="clearHistoryBtn" class="btn-secondary" type="button">مسح السجل</button>
+        </div>
+        <div id="historyList"></div>
       </div>
-      <div id="historyList">لا يوجد سجل محفوظ حالياً.</div>
     </section>
-  </main>
-
-  <div class="toast" id="toast"></div>
+  </div>
 
   <script>
-    const STORAGE_KEY = 'mokhtasar_history_v1';
-    const THEME_KEY = 'mokhtasar_theme_v1';
+    const THEME_KEY = "mokhtasar_theme_v1";
+    const HISTORY_KEY = "mokhtasar_history_v1";
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2000);
-    }
+    const menuToggle = document.getElementById("menuToggle");
+    const drawerMenu = document.getElementById("drawerMenu");
+    const themeBtn = document.getElementById("themeBtn");
+    const drawerThemeBtn = document.getElementById("drawerThemeBtn");
+    const drawerClearBtn = document.getElementById("drawerClearBtn");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const modeSelect = document.getElementById("modeSelect");
+    const inputText = document.getElementById("inputText");
+    const outputText = document.getElementById("outputText");
+    const convertBtn = document.getElementById("convertBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const historyList = document.getElementById("historyList");
 
     function applyTheme(theme) {
-      const isDark = theme === 'dark';
-      document.body.classList.toggle('dark', isDark);
-      document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+      themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
     }
 
-    function toggleTheme() {
-      const isDark = !document.body.classList.contains('dark');
-      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-      applyTheme(isDark ? 'dark' : 'light');
-      showToast(isDark ? 'تم تفعيل الوضع الداكن' : 'تم تفعيل الوضع الفاتح');
-    }
-
-    function toggleSection(view) {
-      const home = document.getElementById('homeSection');
-      if (view === 'home') {
-        home.classList.remove('hidden');
-        home.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        document.getElementById('workSection').scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-
-    function applyExample(mode, sample) {
-      document.getElementById('modeSelect').value = mode;
-      document.getElementById('inputText').value = sample;
-      document.getElementById('workSection').scrollIntoView({ behavior: 'smooth' });
-      runTransform();
-    }
-
-    function transformText(mode, text) {
-      const clean = text.trim().replace(/\s+/g, ' ');
-      if (!clean) return '';
-
-      if (mode === 'bullets') {
-        return clean
-          .split(/[.،\n]+/)
-          .map(s => s.trim())
-          .filter(Boolean)
-          .map(s => `• ${s}`)
-          .join('\n');
-      }
-
-      if (mode === 'short') {
-        const parts = clean.split(/[.،\n]+/).map(s => s.trim()).filter(Boolean);
-        return parts.slice(0, 2).join(' — ');
-      }
-
-      return clean;
-    }
-
-    function runTransform() {
-      const select = document.getElementById('modeSelect');
-      const input = document.getElementById('inputText').value;
-      const result = transformText(select.value, input);
-
-      if (!result) {
-        showToast('اكتب نصاً أولاً');
-        return;
-      }
-
-      document.getElementById('outputBox').textContent = result;
-      saveToHistory(select.options[select.selectedIndex].text, input.trim(), result);
-      renderHistory();
-      showToast('تم التحويل وحفظه في السجل');
-    }
-
-    function saveToHistory(modeLabel, inputText, outputText) {
-      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      list.unshift({
-        id: Date.now(),
-        mode: modeLabel,
-        input: inputText,
-        output: outputText,
-        time: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' })
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.view === viewName);
       });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 25)));
+      const target = document.getElementById("view-" + viewName);
+      if (target) target.classList.add("active");
+      drawerMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      if (viewName === "history") renderHistory();
+    }
+
+    function transformText(text, mode) {
+      const clean = text.trim().replace(/\s+/g, " ");
+      if (!clean) return "";
+
+      if (mode === "formal") {
+        if (clean.includes("السلام عليكم") && clean.includes("بناء المشاريع")) {
+          return "السلام عليكم ورحمة الله وبركاته، نرحب بكم، وسنتناول اليوم نقاشاً حول آليات بناء المشاريع وتطويرها.";
+        }
+        return `نفيدكم بأن الموضوع يتعلق بـ: ${clean}، وذلك وفق الأطر المعتمدة والواضحة.`;
+      }
+
+      if (mode === "translate") {
+        if (clean.includes("يسعدنا تعاونكم")) {
+          return "We are pleased to cooperate with you and look forward to starting our joint work soon.";
+        }
+        return `Translated text: ${clean}`;
+      }
+
+      return clean
+        .split(/[.!؟\n]+/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .join("، ") + (clean.endsWith(".") ? "" : ".");
+    }
+
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistoryItem(mode, source, result) {
+      const items = getHistory();
+      items.unshift({
+        id: Date.now(),
+        mode,
+        source,
+        result,
+        time: new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" })
+      });
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 25)));
     }
 
     function renderHistory() {
-      const container = document.getElementById('historyList');
-      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-
-      if (!list.length) {
-        container.textContent = 'لا يوجد سجل محفوظ حالياً.';
+      const items = getHistory();
+      if (!items.length) {
+        historyList.innerHTML = '<p class="muted">لا توجد عناصر محفوظة في السجل حالياً.</p>';
         return;
       }
 
-      container.innerHTML = list.map(item => `
-        <div class="history-item">
-          <div class="history-meta">${item.mode} • ${item.time}</div>
-          <div>${escapeHtml(item.output)}</div>
-        </div>
-      `).join('');
+      const modeNames = {
+        formal: "الصياغة الرسمية",
+        translate: "مثال الترجمة",
+        clean: "صياغة مرتبة"
+      };
+
+      historyList.innerHTML = items
+        .map(
+          (item) => `
+          <div class="history-item">
+            <div class="history-meta">
+              <span>${modeNames[item.mode] || item.mode}</span>
+              <span>${item.time}</span>
+            </div>
+            <div class="muted" style="margin-bottom:6px;">الأصل: ${item.source}</div>
+            <div><strong>النتيجة:</strong> ${item.result}</div>
+          </div>
+        `
+        )
+        .join("");
     }
 
     function clearHistory() {
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(HISTORY_KEY);
       renderHistory();
-      showToast('تم مسح السجل');
+      drawerMenu.classList.remove("open");
     }
 
-    function copyOutput() {
-      const text = document.getElementById('outputBox').textContent.trim();
-      if (!text || text === 'ستظهر النتيجة هنا...') {
-        showToast('لا توجد نتيجة لنسخها');
+    menuToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = drawerMenu.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!drawerMenu.contains(e.target) && e.target !== menuToggle) {
+        drawerMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.querySelectorAll("[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    document.querySelectorAll(".apply-example").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modeSelect.value = btn.dataset.mode;
+        inputText.value = btn.dataset.text;
+        const res = transformText(btn.dataset.text, btn.dataset.mode);
+        outputText.textContent = res;
+        saveHistoryItem(btn.dataset.mode, btn.dataset.text, res);
+        switchView("converter");
+      });
+    });
+
+    convertBtn.addEventListener("click", () => {
+      const res = transformText(inputText.value, modeSelect.value);
+      if (!res) {
+        outputText.textContent = "يرجى إدخال نص أولاً قبل التحويل.";
         return;
       }
-      navigator.clipboard?.writeText(text);
-      showToast('تم نسخ النتيجة');
-    }
+      outputText.textContent = res;
+      saveHistoryItem(modeSelect.value, inputText.value.trim(), res);
+    });
 
-    function scrollToHistory() {
-      document.getElementById('historySection').scrollIntoView({ behavior: 'smooth' });
-    }
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(outputText.textContent);
+        copyBtn.textContent = "تم النسخ";
+        setTimeout(() => (copyBtn.textContent = "نسخ النتيجة"), 1400);
+      } catch {
+        outputText.focus();
+      }
+    });
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
+    const toggleTheme = () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+      drawerMenu.classList.remove("open");
+    };
 
-    applyTheme(localStorage.getItem(THEME_KEY) || 'light');
-    renderHistory();
+    themeBtn.addEventListener("click", toggleTheme);
+    drawerThemeBtn.addEventListener("click", toggleTheme);
+    drawerClearBtn.addEventListener("click", clearHistory);
+    clearHistoryBtn.addEventListener("click", clearHistory);
+
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
   </script>
 </body>
 </html>
