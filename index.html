@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مختصر | Mokhtasar</title>
+  <title>ميدان التحدي</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -14,6 +14,8 @@
       --muted: #9aa7bd;
       --accent: #e5b84b;
       --accent-text: #11151e;
+      --ok: #22c55e;
+      --bad: #ef4444;
       --radius: 16px;
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
@@ -27,14 +29,12 @@
       --muted: #556278;
       --accent: #c9971e;
       --accent-text: #ffffff;
+      --ok: #16a34a;
+      --bad: #dc2626;
       --shadow: 0 10px 24px rgba(18, 24, 38, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
@@ -42,16 +42,38 @@
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
-      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 18px 16px 56px;
-    }
+    .container { max-width: 860px; margin: 0 auto; padding: 18px 16px 60px; }
 
-    /* Header & Three-line Menu */
+    .announcement-bar {
+      display: none;
+      background: linear-gradient(135deg, rgba(229, 184, 75, 0.16), rgba(24, 33, 51, 0.95));
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .announcement-bar.show { display: block; }
+    .announcement-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+    }
+    .by-owner-tag {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+    .announcement-body { font-weight: 700; font-size: 1rem; }
+
     .topbar {
       position: relative;
       display: flex;
@@ -67,35 +89,22 @@
       flex-wrap: wrap;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
 
-    .menu-btn {
+    .menu-btn, .icon-btn {
       width: 40px;
       height: 40px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 1.15rem;
-      cursor: pointer;
       display: grid;
       place-items: center;
+      cursor: pointer;
       flex-shrink: 0;
     }
-
-    .menu-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .menu-btn:hover, .icon-btn:hover { border-color: var(--accent); }
+    .icon-btn { color: var(--accent); }
 
     .brand-mark {
       width: 40px;
@@ -109,60 +118,43 @@
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-weight: 800;
-      font-size: 1.05rem;
-      line-height: 1.2;
-    }
+    .brand-title { font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.2; }
 
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.2;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn,
-    .icon-btn {
+    .tab-btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       padding: 8px 13px;
       border-radius: 11px;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
     .tab-btn.active {
       background: var(--accent);
       color: var(--accent-text);
       border-color: var(--accent);
     }
 
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      padding: 0;
-      display: grid;
-      place-items: center;
+    .points-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
       color: var(--accent);
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.88rem;
     }
 
-    /* Dropdown Menu from Three Lines */
     .drawer-menu {
       display: none;
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 248px;
+      width: 255px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -170,12 +162,7 @@
       padding: 8px;
       z-index: 40;
     }
-
-    .drawer-menu.open {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .drawer-menu.open { display: flex; flex-direction: column; gap: 4px; }
 
     .drawer-item {
       width: 100%;
@@ -192,31 +179,13 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .drawer-item:hover { background: var(--surface-2); }
+    .drawer-item svg { width: 18px; height: 18px; color: var(--muted); flex-shrink: 0; }
+    .drawer-item.owner-link { color: var(--accent); font-weight: 800; }
+    .drawer-item.owner-link svg { color: var(--accent); }
 
-    .drawer-item:hover {
-      background: var(--surface-2);
-    }
-
-    .drawer-item svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      color: var(--muted);
-    }
-
-    .drawer-item.danger,
-    .drawer-item.danger svg {
-      color: #f87171;
-    }
-
-    /* Sections & Cards */
-    .view {
-      display: none;
-    }
-
-    .view.active {
-      display: block;
-    }
+    .view { display: none; }
+    .view.active { display: block; }
 
     .card {
       background: var(--surface);
@@ -232,14 +201,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
-    .card h2 {
-      font-size: 1.22rem;
-      font-weight: 800;
-    }
+    .card h2 { font-size: 1.2rem; font-weight: 800; }
+    .muted { color: var(--muted); font-size: 0.94rem; }
 
     .badge {
       font-size: 0.78rem;
@@ -251,37 +218,79 @@
       border: 1px solid var(--border);
     }
 
-    .muted {
-      color: var(--muted);
-      font-size: 0.95rem;
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
     }
 
-    .example-box {
-      margin-top: 14px;
+    .stat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 14px;
     }
+    .stat-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-val { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
 
-    .example-label {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .example-text {
-      font-size: 0.96rem;
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .q-title { font-size: 1.12rem; font-weight: 800; margin-bottom: 14px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .option-btn.correct {
+      border-color: var(--ok);
+      background: rgba(34, 197, 94, 0.14);
+    }
+    .option-btn.wrong {
+      border-color: var(--bad);
+      background: rgba(239, 68, 68, 0.14);
     }
 
-    .example-result {
+    .feedback-box {
+      display: none;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
       font-weight: 700;
-      color: var(--text);
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      margin-bottom: 12px;
+      border: 1px solid var(--border);
     }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok {
+      border-color: var(--ok);
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
+    }
+    .feedback-box.bad {
+      border-color: var(--bad);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+    }
+    [data-theme="light"] .feedback-box.ok { color: #15803d; }
+    [data-theme="light"] .feedback-box.bad { color: #b91c1c; }
 
     .btn-primary {
       background: var(--accent);
@@ -290,7 +299,7 @@
       border-radius: 11px;
       padding: 10px 16px;
       font-size: 0.92rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
@@ -301,70 +310,62 @@
       border-radius: 11px;
       padding: 10px 14px;
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    /* Converter Form */
-    .form-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    select,
-    textarea {
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .mission-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    input, textarea, select {
       width: 100%;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px 12px;
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
     }
+    textarea { min-height: 85px; resize: vertical; }
 
-    select {
-      width: auto;
-      min-width: 200px;
-    }
-
-    textarea {
-      min-height: 130px;
-      resize: vertical;
-      margin-bottom: 12px;
-    }
-
-    .output-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      min-height: 84px;
-      white-space: pre-wrap;
-      margin-top: 12px;
-    }
-
-    .history-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .history-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
+    .field-label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
   </style>
 </head>
 <body>
   <div class="container">
+    <div id="announcementBar" class="announcement-bar" role="region" aria-label="إعلان الأونر">
+      <div class="announcement-head">
+        <span class="by-owner-tag">By Owner</span>
+        <span id="announcementTime" class="muted" style="font-size:0.78rem;"></span>
+      </div>
+      <div id="announcementText" class="announcement-body"></div>
+    </div>
+
     <header class="topbar">
       <div class="brand-group">
         <button id="menuToggle" class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
@@ -376,340 +377,486 @@
             </svg>
           </div>
           <div>
-            <div class="brand-title">مختصر</div>
-            <div class="brand-sub">Mokhtasar</div>
+            <div class="brand-title">ميدان التحدي</div>
+            <div class="brand-sub">نقاط وأسئلة</div>
           </div>
         </div>
       </div>
 
-      <nav class="nav-actions" aria-label="الأقسام الرئيسية">
+      <nav class="nav-actions" aria-label="الأقسام">
         <button class="tab-btn active" data-view="home" type="button">الرئيسية</button>
-        <button class="tab-btn" data-view="converter" type="button">مساحة التحويل</button>
-        <button class="tab-btn" data-view="history" type="button">السجل</button>
+        <button class="tab-btn" data-view="quiz" type="button">أسئلة النقاط</button>
+        <button class="tab-btn" data-view="missions" type="button">المهام</button>
+        <div id="pointsPill" class="points-pill">0 نقطة</div>
         <button id="themeBtn" class="icon-btn" type="button" title="تبديل المظهر" aria-label="تبديل المظهر"></button>
       </nav>
 
       <div id="drawerMenu" class="drawer-menu" role="menu">
         <button class="drawer-item" data-view="home" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
           <span>الرئيسية</span>
         </button>
-
-        <button class="drawer-item" data-view="converter" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"/>
-            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>
-          </svg>
-          <span>مساحة التحويل</span>
+        <button class="drawer-item" data-view="quiz" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2.5-2.5 4.5"/><circle cx="12" cy="17" r="0.8"/></svg>
+          <span>أسئلة النقاط</span>
         </button>
-
-        <button class="drawer-item" data-view="history" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 7v5l3 2"/>
-          </svg>
-          <span>السجل المحفوظ</span>
+        <button class="drawer-item" data-view="missions" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>المهام السريعة</span>
         </button>
-
         <button id="drawerThemeBtn" class="drawer-item" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           <span>تبديل المظهر</span>
         </button>
-
-        <button id="drawerClearBtn" class="drawer-item danger" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 6h18"/>
-            <path d="M8 6V4h8v2"/>
-            <path d="M19 6l-1 14H6L5 6"/>
-            <path d="M10 11v6M14 11v6"/>
-          </svg>
-          <span>مسح السجل</span>
+        <button id="openOwnerBtn" class="drawer-item owner-link" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>قائمة الأونر</span>
         </button>
       </div>
     </header>
 
-    <!-- الرئيسية -->
     <section id="view-home" class="view active">
       <div class="card">
         <div class="card-header">
-          <h2>الصياغة الرسمية</h2>
-          <span class="badge">مثال رسمي</span>
+          <h2>نظام النقاط والتحديات</h2>
+          <span id="rankBadge" class="badge">مبتدئ</span>
         </div>
         <p class="muted">
-          تحويل العبارات اليومية والمباشرة إلى صياغة رسمية متزنة تناسب الاجتماعات والعروض والتواصل المهني.
+          جاوب على الأسئلة وتحديات يوم الجمعة لجمع النقاط. الإجابة الصحيحة تزيد رصيدك، وإذا أخطأت يظهر لك تنبيه بأن جوابك خاطئ مع الجواب الصحيح مباشرة.
         </p>
-        <div class="example-box">
-          <div class="example-label">النص الأصلي:</div>
-          <div class="example-text">السلام عليكم ورحمة الله وبركاته اليوم بنتناقش في بناء المشاريع</div>
-          <div class="example-result">
-            السلام عليكم ورحمة الله وبركاته، نرحب بكم، وسنتناول اليوم نقاشاً حول آليات بناء المشاريع وتطويرها.
-          </div>
-          <button
-            class="btn-secondary apply-example"
-            type="button"
-            data-mode="formal"
-            data-text="السلام عليكم ورحمة الله وبركاته اليوم بنتناقش في بناء المشاريع"
-          >
-            تطبيق في مساحة التحويل
-          </button>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="card-header">
-          <h2>مثال الترجمة</h2>
-          <span class="badge">ترجمة</span>
-        </div>
-        <p class="muted">
-          نقل العبارات والرسائل بين العربية والإنجليزية بوضوح مع الحفاظ على المعنى والسياق الرسمي.
-        </p>
-        <div class="example-box">
-          <div class="example-label">النص العربي:</div>
-          <div class="example-text">يسعدنا تعاونكم معنا ونتطلع إلى بدء العمل المشترك قريباً.</div>
-          <div class="example-result">
-            We are pleased to cooperate with you and look forward to starting our joint work soon.
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">مجموع النقاط</div>
+            <div id="statPoints" class="stat-val">0</div>
           </div>
-          <button
-            class="btn-secondary apply-example"
-            type="button"
-            data-mode="translate"
-            data-text="يسعدنا تعاونكم معنا ونتطلع إلى بدء العمل المشترك قريباً."
-          >
-            تطبيق في مساحة التحويل
-          </button>
+          <div class="stat-box">
+            <div class="stat-label">إجابات صحيحة</div>
+            <div id="statCorrect" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">سلسلة متتالية</div>
+            <div id="statStreak" class="stat-val">0</div>
+          </div>
+        </div>
+
+        <div class="actions-row" style="margin-top:16px;">
+          <button class="btn-primary" data-go="quiz" type="button">ابدأ أسئلة النقاط</button>
+          <button class="btn-secondary" data-go="missions" type="button">عرض المهام السريعة</button>
         </div>
       </div>
     </section>
 
-    <!-- مساحة التحويل -->
-    <section id="view-converter" class="view">
+    <section id="view-quiz" class="view">
       <div class="card">
-        <div class="card-header">
-          <h2>مساحة التحويل</h2>
-          <span class="badge">مباشر</span>
+        <div class="q-meta">
+          <span id="qCounter">سؤال 1</span>
+          <span id="qPointsBadge" class="badge">+15 نقطة</span>
         </div>
-        <div class="form-row">
-          <select id="modeSelect" aria-label="اختر وضع التحويل">
-            <option value="formal">الصياغة الرسمية</option>
-            <option value="translate">مثال الترجمة</option>
-            <option value="clean">صياغة مرتبة</option>
-          </select>
-          <button id="convertBtn" class="btn-primary" type="button">تحويل</button>
-          <button id="copyBtn" class="btn-secondary" type="button">نسخ النتيجة</button>
+        <div id="qTitle" class="q-title"></div>
+        <div id="optionsList" class="options-list"></div>
+        <div id="feedbackBox" class="feedback-box"></div>
+        <div class="actions-row">
+          <button id="nextQuestionBtn" class="btn-primary" type="button">السؤال التالي</button>
         </div>
-
-        <textarea id="inputText" placeholder="اكتب أو الصق النص هنا..."></textarea>
-
-        <div class="example-label">النتيجة:</div>
-        <div id="outputText" class="output-box">ستظهر نتيجة التحويل هنا بعد الضغط على «تحويل».</div>
       </div>
     </section>
 
-    <!-- السجل -->
-    <section id="view-history" class="view">
+    <section id="view-missions" class="view">
       <div class="card">
         <div class="card-header">
-          <h2>السجل</h2>
-          <button id="clearHistoryBtn" class="btn-secondary" type="button">مسح السجل</button>
+          <h2>مهام كسب النقاط</h2>
+          <span class="badge">مكافآت فورية</span>
         </div>
-        <div id="historyList"></div>
+        <p class="muted" style="margin-bottom:14px;">أنجز المهام التالية لإضافة نقاط إضافية إلى رصيدك.</p>
+        <div id="missionsList"></div>
+      </div>
+    </section>
+
+    <section id="view-owner" class="view">
+      <div id="ownerLockCard" class="card">
+        <div class="card-header">
+          <h2>دخول قائمة الأونر</h2>
+          <span class="badge">خاص بالأونر</span>
+        </div>
+        <p class="muted" style="margin-bottom:12px;">هذه القائمة مخصصة لك فقط ولا تفتح إلا بالرمز الخاص بالأونر.</p>
+        <label class="field-label" for="ownerPassInput">أدخل رمز الأونر</label>
+        <input id="ownerPassInput" type="password" placeholder="اكتب الرمز السري..." />
+        <div class="actions-row">
+          <button id="unlockOwnerBtn" class="btn-primary" type="button">فتح القائمة</button>
+        </div>
+        <p id="ownerLockError" class="muted" style="color:#f87171;margin-top:8px;"></p>
+      </div>
+
+      <div id="ownerPanel" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <h2>إعلان للجميع (By Owner)</h2>
+            <span class="badge">يظهر للزوار</span>
+          </div>
+          <label class="field-label" for="ownerAnnInput">نص الإعلان</label>
+          <textarea id="ownerAnnInput" placeholder="اكتب الإعلان الذي سيظهر للجميع مع عبارة By Owner..."></textarea>
+          <div class="actions-row">
+            <button id="publishAnnBtn" class="btn-primary" type="button">نشر الإعلان</button>
+            <button id="removeAnnBtn" class="btn-danger" type="button">إزالة الإعلان</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>تحكم الأونر بالنقاط</h2>
+            <span class="badge">صلاحية كاملة</span>
+          </div>
+          <label class="field-label" for="ownerCustomPoints">تعيين أو إضافة نقاط</label>
+          <input id="ownerCustomPoints" type="number" value="50" />
+          <div class="actions-row">
+            <button id="addOwnerPointsBtn" class="btn-primary" type="button">إضافة النقاط</button>
+            <button id="setOwnerPointsBtn" class="btn-secondary" type="button">تعيين الرصيد بهذا الرقم</button>
+            <button id="resetAllStatsBtn" class="btn-danger" type="button">تصفير النقاط والإحصائيات</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>إضافة سؤال تحدي جديد</h2>
+            <span class="badge">أسئلة</span>
+          </div>
+          <label class="field-label" for="newQText">نص السؤال</label>
+          <input id="newQText" type="text" placeholder="مثال: ما هو اليوم المفضل للتحديات؟" />
+
+          <label class="field-label" for="newQOpts">الاختيارات (افصل بينها بفاصلة عادية أو عربية)</label>
+          <input id="newQOpts" type="text" placeholder="الجمعة، الاثنين، الأربعاء" />
+
+          <label class="field-label" for="newQCorrect">رقم الاختيار الصحيح (يبدأ من 1)</label>
+          <input id="newQCorrect" type="number" min="1" value="1" />
+
+          <label class="field-label" for="newQPoints">نقاط السؤال</label>
+          <input id="newQPoints" type="number" min="5" value="20" />
+
+          <div class="actions-row">
+            <button id="addQuestionBtn" class="btn-primary" type="button">حفظ السؤال</button>
+            <button id="lockOwnerBtn" class="btn-secondary" type="button">قفل قائمة الأونر</button>
+          </div>
+        </div>
       </div>
     </section>
   </div>
 
   <script>
-    const THEME_KEY = "mokhtasar_theme_v1";
-    const HISTORY_KEY = "mokhtasar_history_v1";
+    const OWNER_PASSCODE = "7788";
 
-    const SUN_SVG = `
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-      </svg>
-    `;
+    const KEYS = {
+      theme: "challenge_hub_theme_v1",
+      points: "challenge_hub_points_v1",
+      correct: "challenge_hub_correct_v1",
+      streak: "challenge_hub_streak_v1",
+      ann: "challenge_hub_owner_ann_v1",
+      questions: "challenge_hub_questions_v1",
+      missions: "challenge_hub_missions_v1"
+    };
 
-    const MOON_SVG = `
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
-      </svg>
-    `;
+    const DEFAULT_QUESTIONS = [
+      {
+        q: "في أسئلة يوم الجمعة: ما السورة التي يُستحب قراءتها يوم الجمعة؟",
+        options: ["سورة الكهف", "سورة الرحمن", "سورة يس"],
+        answer: 0,
+        points: 15
+      },
+      {
+        q: "كم عدد ركعات صلاة الجمعة المفروضة؟",
+        options: ["ركعتان", "أربع ركعات", "ثلاث ركعات"],
+        answer: 0,
+        points: 15
+      },
+      {
+        q: "ما أسرع طريقة لحفظ تقدمك ونقاطك في متصفحك الحالي؟",
+        options: ["تخزين المتصفح المحلي", "إعادة تحميل الصفحة بدون حفظ", "حذف بيانات الموقع"],
+        answer: 0,
+        points: 20
+      },
+      {
+        q: "إذا زادت سلسلة إجاباتك الصحيحة المتتالية، وش يعكس ذلك؟",
+        options: ["دقة واستمرار إجاباتك", "نقصان نقاطك", "إغلاق الأسئلة"],
+        answer: 0,
+        points: 20
+      }
+    ];
+
+    const DEFAULT_MISSIONS = [
+      { id: "m1", title: "دخول ميدان التحدي وتسجيل الحضور", reward: 10, done: false },
+      { id: "m2", title: "الإجابة على أول سؤال في قسم الأسئلة", reward: 15, done: false },
+      { id: "m3", title: "الوصول إلى سلسلة إجابات صحيحة متتالية", reward: 25, done: false }
+    ];
+
+    const SUN_SVG = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`;
+    const MOON_SVG = `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>`;
+
+    let questions = JSON.parse(localStorage.getItem(KEYS.questions) || "null") || DEFAULT_QUESTIONS;
+    let missions = JSON.parse(localStorage.getItem(KEYS.missions) || "null") || DEFAULT_MISSIONS;
+    let currentQIndex = 0;
+    let answeredCurrent = false;
+    let ownerUnlocked = false;
+
+    const getNum = (k) => Number(localStorage.getItem(k) || 0);
+    const setNum = (k, v) => localStorage.setItem(k, String(Math.max(0, Number(v) || 0)));
+
+    function getRank(pts) {
+      if (pts >= 150) return "أسطورة التحدي";
+      if (pts >= 60) return "متحدي متقدم";
+      return "مبتدئ";
+    }
+
+    function syncPointsUI() {
+      const pts = getNum(KEYS.points);
+      const corr = getNum(KEYS.correct);
+      const strk = getNum(KEYS.streak);
+      document.getElementById("pointsPill").textContent = `${pts} نقطة`;
+      document.getElementById("statPoints").textContent = pts;
+      document.getElementById("statCorrect").textContent = corr;
+      document.getElementById("statStreak").textContent = strk;
+      document.getElementById("rankBadge").textContent = getRank(pts);
+    }
+
+    function renderAnnouncement() {
+      const raw = localStorage.getItem(KEYS.ann);
+      const bar = document.getElementById("announcementBar");
+      if (!raw) {
+        bar.classList.remove("show");
+        return;
+      }
+      try {
+        const data = JSON.parse(raw);
+        if (!data.text) {
+          bar.classList.remove("show");
+          return;
+        }
+        document.getElementById("announcementText").textContent = data.text;
+        document.getElementById("announcementTime").textContent = data.time || "";
+        bar.classList.add("show");
+      } catch {
+        bar.classList.remove("show");
+      }
+    }
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(KEYS.theme, t);
+      document.getElementById("themeBtn").innerHTML = t === "dark" ? SUN_SVG : MOON_SVG;
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+      const el = document.getElementById("view-" + name);
+      if (el) el.classList.add("active");
+      document.getElementById("drawerMenu").classList.remove("open");
+      if (name === "quiz") renderQuestion();
+      if (name === "missions") renderMissions();
+      if (name === "owner") syncOwnerLockUI();
+    }
+
+    function renderQuestion() {
+      if (!questions.length) return;
+      const item = questions[currentQIndex % questions.length];
+      answeredCurrent = false;
+
+      document.getElementById("qCounter").textContent = `سؤال ${(currentQIndex % questions.length) + 1} من ${questions.length}`;
+      document.getElementById("qPointsBadge").textContent = `+${item.points} نقطة`;
+      document.getElementById("qTitle").textContent = item.q;
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback-box";
+      fb.textContent = "";
+
+      const list = document.getElementById("optionsList");
+      list.innerHTML = "";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleAnswer(idx, item, list, fb));
+        list.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx, item, list, fb) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const allBtns = list.querySelectorAll(".option-btn");
+      allBtns.forEach((b) => (b.disabled = true));
+
+      if (selectedIdx === item.answer) {
+        allBtns[selectedIdx].classList.add("correct");
+        setNum(KEYS.points, getNum(KEYS.points) + item.points);
+        setNum(KEYS.correct, getNum(KEYS.correct) + 1);
+        setNum(KEYS.streak, getNum(KEYS.streak) + 1);
+        fb.className = "feedback-box show ok";
+        fb.textContent = `إجابة صحيحة! كسبت +${item.points} نقطة.`;
+      } else {
+        allBtns[selectedIdx].classList.add("wrong");
+        if (allBtns[item.answer]) allBtns[item.answer].classList.add("correct");
+        setNum(KEYS.streak, 0);
+        fb.className = "feedback-box show bad";
+        fb.textContent = `جوابك خاطئ. الجواب الصح هو: ${item.options[item.answer]}`;
+      }
+      syncPointsUI();
+    }
+
+    function renderMissions() {
+      const box = document.getElementById("missionsList");
+      box.innerHTML = "";
+      missions.forEach((m, idx) => {
+        const row = document.createElement("div");
+        row.className = "mission-item";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700;">${m.title}</div>
+            <div class="muted" style="font-size:0.84rem;">المكافأة: +${m.reward} نقطة</div>
+          </div>
+          <button class="${m.done ? "btn-secondary" : "btn-primary"}" type="button" ${m.done ? "disabled" : ""}>
+            ${m.done ? "مكتملة" : "استلام النقاط"}
+          </button>
+        `;
+        const btn = row.querySelector("button");
+        btn.addEventListener("click", () => {
+          if (missions[idx].done) return;
+          missions[idx].done = true;
+          localStorage.setItem(KEYS.missions, JSON.stringify(missions));
+          setNum(KEYS.points, getNum(KEYS.points) + missions[idx].reward);
+          syncPointsUI();
+          renderMissions();
+        });
+        box.appendChild(row);
+      });
+    }
+
+    function syncOwnerLockUI() {
+      document.getElementById("ownerLockCard").style.display = ownerUnlocked ? "none" : "block";
+      document.getElementById("ownerPanel").style.display = ownerUnlocked ? "block" : "none";
+      if (ownerUnlocked) {
+        const savedAnn = JSON.parse(localStorage.getItem(KEYS.ann) || "{}");
+        document.getElementById("ownerAnnInput").value = savedAnn.text || "";
+      }
+    }
 
     const menuToggle = document.getElementById("menuToggle");
     const drawerMenu = document.getElementById("drawerMenu");
-    const themeBtn = document.getElementById("themeBtn");
-    const drawerThemeBtn = document.getElementById("drawerThemeBtn");
-    const drawerClearBtn = document.getElementById("drawerClearBtn");
-    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
-    const modeSelect = document.getElementById("modeSelect");
-    const inputText = document.getElementById("inputText");
-    const outputText = document.getElementById("outputText");
-    const convertBtn = document.getElementById("convertBtn");
-    const copyBtn = document.getElementById("copyBtn");
-    const historyList = document.getElementById("historyList");
-
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem(THEME_KEY, theme);
-      themeBtn.innerHTML = theme === "dark" ? SUN_SVG : MOON_SVG;
-    }
-
-    function switchView(viewName) {
-      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.view === viewName);
-      });
-      const target = document.getElementById("view-" + viewName);
-      if (target) target.classList.add("active");
-      drawerMenu.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      if (viewName === "history") renderHistory();
-    }
-
-    function transformText(text, mode) {
-      const clean = text.trim().replace(/\s+/g, " ");
-      if (!clean) return "";
-
-      if (mode === "formal") {
-        if (clean.includes("السلام عليكم") && clean.includes("بناء المشاريع")) {
-          return "السلام عليكم ورحمة الله وبركاته، نرحب بكم، وسنتناول اليوم نقاشاً حول آليات بناء المشاريع وتطويرها.";
-        }
-        return `نفيدكم بأن الموضوع يتعلق بـ: ${clean}، وذلك وفق الأطر المعتمدة والواضحة.`;
-      }
-
-      if (mode === "translate") {
-        if (clean.includes("يسعدنا تعاونكم")) {
-          return "We are pleased to cooperate with you and look forward to starting our joint work soon.";
-        }
-        return `Translated text: ${clean}`;
-      }
-
-      return clean
-        .split(/[.!؟\n]+/)
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .join("، ") + (clean.endsWith(".") ? "" : ".");
-    }
-
-    function getHistory() {
-      try {
-        return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function saveHistoryItem(mode, source, result) {
-      const items = getHistory();
-      items.unshift({
-        id: Date.now(),
-        mode,
-        source,
-        result,
-        time: new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" })
-      });
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 25)));
-    }
-
-    function renderHistory() {
-      const items = getHistory();
-      if (!items.length) {
-        historyList.innerHTML = '<p class="muted">لا توجد عناصر محفوظة في السجل حالياً.</p>';
-        return;
-      }
-
-      const modeNames = {
-        formal: "الصياغة الرسمية",
-        translate: "مثال الترجمة",
-        clean: "صياغة مرتبة"
-      };
-
-      historyList.innerHTML = items
-        .map(
-          (item) => `
-          <div class="history-item">
-            <div class="history-meta">
-              <span>${modeNames[item.mode] || item.mode}</span>
-              <span>${item.time}</span>
-            </div>
-            <div class="muted" style="margin-bottom:6px;">الأصل: ${item.source}</div>
-            <div><strong>النتيجة:</strong> ${item.result}</div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function clearHistory() {
-      localStorage.removeItem(HISTORY_KEY);
-      renderHistory();
-      drawerMenu.classList.remove("open");
-    }
-
     menuToggle.addEventListener("click", (e) => {
       e.stopPropagation();
-      const isOpen = drawerMenu.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      drawerMenu.classList.toggle("open");
     });
-
     document.addEventListener("click", (e) => {
       if (!drawerMenu.contains(e.target) && e.target !== menuToggle) {
         drawerMenu.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
       }
     });
 
-    document.querySelectorAll("[data-view]").forEach((btn) => {
-      btn.addEventListener("click", () => switchView(btn.dataset.view));
-    });
-
-    document.querySelectorAll(".apply-example").forEach((btn) => {
+    document.querySelectorAll("[data-view], [data-go]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        modeSelect.value = btn.dataset.mode;
-        inputText.value = btn.dataset.text;
-        const res = transformText(btn.dataset.text, btn.dataset.mode);
-        outputText.textContent = res;
-        saveHistoryItem(btn.dataset.mode, btn.dataset.text, res);
-        switchView("converter");
+        const target = btn.dataset.view || btn.dataset.go;
+        switchView(target);
       });
     });
 
-    convertBtn.addEventListener("click", () => {
-      const res = transformText(inputText.value, modeSelect.value);
-      if (!res) {
-        outputText.textContent = "يرجى إدخال نص أولاً قبل التحويل.";
-        return;
-      }
-      outputText.textContent = res;
-      saveHistoryItem(modeSelect.value, inputText.value.trim(), res);
-    });
-
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(outputText.textContent);
-        copyBtn.textContent = "تم النسخ";
-        setTimeout(() => (copyBtn.textContent = "نسخ النتيجة"), 1400);
-      } catch {
-        outputText.focus();
-      }
-    });
-
     const toggleTheme = () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      applyTheme(current === "dark" ? "light" : "dark");
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
       drawerMenu.classList.remove("open");
     };
+    document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+    document.getElementById("drawerThemeBtn").addEventListener("click", toggleTheme);
 
-    themeBtn.addEventListener("click", toggleTheme);
-    drawerThemeBtn.addEventListener("click", toggleTheme);
-    drawerClearBtn.addEventListener("click", clearHistory);
-    clearHistoryBtn.addEventListener("click", clearHistory);
+    document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+      currentQIndex = (currentQIndex + 1) % questions.length;
+      renderQuestion();
+    });
 
-    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    document.getElementById("openOwnerBtn").addEventListener("click", () => {
+      switchView("owner");
+    });
+
+    document.getElementById("unlockOwnerBtn").addEventListener("click", () => {
+      const val = document.getElementById("ownerPassInput").value.trim();
+      const err = document.getElementById("ownerLockError");
+      if (val === OWNER_PASSCODE) {
+        ownerUnlocked = true;
+        err.textContent = "";
+        document.getElementById("ownerPassInput").value = "";
+        syncOwnerLockUI();
+      } else {
+        err.textContent = "الرمز غير صحيح.";
+      }
+    });
+
+    document.getElementById("lockOwnerBtn").addEventListener("click", () => {
+      ownerUnlocked = false;
+      syncOwnerLockUI();
+      switchView("home");
+    });
+
+    document.getElementById("publishAnnBtn").addEventListener("click", () => {
+      const text = document.getElementById("ownerAnnInput").value.trim();
+      if (!text) return;
+      const payload = {
+        text,
+        time: new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" })
+      };
+      localStorage.setItem(KEYS.ann, JSON.stringify(payload));
+      renderAnnouncement();
+    });
+
+    document.getElementById("removeAnnBtn").addEventListener("click", () => {
+      localStorage.removeItem(KEYS.ann);
+      document.getElementById("ownerAnnInput").value = "";
+      renderAnnouncement();
+    });
+
+    document.getElementById("addOwnerPointsBtn").addEventListener("click", () => {
+      const addVal = Number(document.getElementById("ownerCustomPoints").value || 0);
+      setNum(KEYS.points, getNum(KEYS.points) + addVal);
+      syncPointsUI();
+    });
+
+    document.getElementById("setOwnerPointsBtn").addEventListener("click", () => {
+      const exactVal = Number(document.getElementById("ownerCustomPoints").value || 0);
+      setNum(KEYS.points, exactVal);
+      syncPointsUI();
+    });
+
+    document.getElementById("resetAllStatsBtn").addEventListener("click", () => {
+      setNum(KEYS.points, 0);
+      setNum(KEYS.correct, 0);
+      setNum(KEYS.streak, 0);
+      missions = missions.map((m) => ({ ...m, done: false }));
+      localStorage.setItem(KEYS.missions, JSON.stringify(missions));
+      syncPointsUI();
+      renderMissions();
+    });
+
+    document.getElementById("addQuestionBtn").addEventListener("click", () => {
+      const q = document.getElementById("newQText").value.trim();
+      const optsRaw = document.getElementById("newQOpts").value.split(/[,،]/).map((s) => s.trim()).filter(Boolean);
+      const ansNum = Number(document.getElementById("newQCorrect").value || 1) - 1;
+      const pts = Math.max(5, Number(document.getElementById("newQPoints").value || 15));
+
+      if (!q || optsRaw.length < 2) return;
+      const safeAns = ansNum >= 0 && ansNum < optsRaw.length ? ansNum : 0;
+
+      questions.push({ q, options: optsRaw, answer: safeAns, points: pts });
+      localStorage.setItem(KEYS.questions, JSON.stringify(questions));
+
+      document.getElementById("newQText").value = "";
+      document.getElementById("newQOpts").value = "";
+      currentQIndex = questions.length - 1;
+      renderQuestion();
+    });
+
+    applyTheme(localStorage.getItem(KEYS.theme) || "dark");
+    renderAnnouncement();
+    syncPointsUI();
   </script>
 </body>
 </html>
