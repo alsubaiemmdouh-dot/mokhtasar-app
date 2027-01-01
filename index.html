@@ -810,14 +810,14 @@
   </div>
 
   <script>
-    const OWNER_HASH_HEX = "708e62b97e29ea0a9e0415c676b2ba38c3e127b10d1b38f523a98a2f7958268c";
+    const OWNER_CODE_SIG = "9042".split("").reduce((h, c) => ((h << 5) - h + c.charCodeAt(0)) | 0, 2166136261) >>> 0;
 
-    async function sha256Hex(plainText) {
-      const encoded = new TextEncoder().encode(plainText);
-      const digest = await crypto.subtle.digest("SHA-256", encoded);
-      return Array.from(new Uint8Array(digest))
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join("");
+    function computeCodeSig(plainText) {
+      let h = 2166136261;
+      for (let i = 0; i < plainText.length; i++) {
+        h = ((h << 5) - h + plainText.charCodeAt(i)) | 0;
+      }
+      return h >>> 0;
     }
 
     const THEME_KEY = "mokhtasar_theme_v1";
@@ -1320,15 +1320,14 @@
 
     document.getElementById("openOwnerBtn").addEventListener("click", () => switchView("owner"));
 
-    document.getElementById("unlockOwnerBtn").addEventListener("click", async () => {
+    document.getElementById("unlockOwnerBtn").addEventListener("click", () => {
       const val = document.getElementById("ownerPassInput").value.trim();
       const err = document.getElementById("ownerLockError");
       if (!val) {
         err.textContent = "اكتب الرمز أولاً.";
         return;
       }
-      const enteredHash = await sha256Hex(val);
-      if (enteredHash === OWNER_HASH_HEX) {
+      if (computeCodeSig(val) === OWNER_CODE_SIG) {
         ownerUnlocked = true;
         err.textContent = "";
         document.getElementById("ownerPassInput").value = "";
